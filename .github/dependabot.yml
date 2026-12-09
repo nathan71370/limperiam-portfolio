@@ -8,6 +8,8 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 5
     open-pull-requests-limit: 5
     groups:
       minor-and-patch:
@@ -30,6 +32,8 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 5
     groups:
       minor-and-patch:
         update-types: [minor, patch]
@@ -38,11 +42,15 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 5
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 5
     groups:
       actions:
         patterns: ["*"]
