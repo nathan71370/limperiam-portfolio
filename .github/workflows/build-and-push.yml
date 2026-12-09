@@ -9,10 +9,12 @@ env:
   REPO: ${{ github.repository }} # nathan71370/limperiam-portfolio
 permissions:
   contents: read
-  packages: write
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     strategy:
       matrix:
         service: [api, web]
@@ -45,34 +47,3 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha,scope=${{ matrix.service }}
           cache-to: type=gha,mode=max,scope=${{ matrix.service }}
-
-  redeploy:
-    needs: [build]
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Connect to tailnet
-        uses: tailscale/github-action@v3
-        with:
-          # Client OAuth (sans expiration) plutôt qu'une auth key : l'ancienne clé
-          # avait expiré et l'action ne fait pas échouer le job quand `tailscale up`
-          # échoue, d'où des timeouts vers Komodo. Le client doit avoir le scope
-          # "auth_keys" en écriture et le tag ci-dessous.
-          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
-          tags: tag:ci
-      - name: Fail fast if not connected to the tailnet
-        run: |
-          tailscale status --json | grep -q '"BackendState": *"Running"'
-      - name: Trigger Komodo stack deploy
-        env:
-          SECRET: ${{ secrets.KOMODO_WEBHOOK_SECRET }}
-        run: |
-          BODY='{"ref":"refs/heads/main"}'
-          SIG="sha256=$(printf '%s' "$BODY" | openssl dgst -sha256 -hmac "$SECRET" | sed 's/^.* //')"
-          curl -fsSL -X POST \
-            "http://100.90.125.47:9120/listener/github/stack/limperiam-portfolio/deploy" \
-            -H "Content-Type: application/json" \
-            -H "X-GitHub-Event: push" \
-            -H "X-Hub-Signature-256: $SIG" \
-            -d "$BODY"
