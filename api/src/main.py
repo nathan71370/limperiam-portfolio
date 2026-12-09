@@ -42,6 +42,17 @@ async def rate_limit_handler(request, exc):
     )
 
 
+@app.middleware("http")
+async def security_headers(request, call_next):
+    """Headers for responses the frontend proxies as they are (e.g. /uploads)."""
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    if request.url.path.startswith("/uploads/"):
+        # Uploaded files are only ever displayed as images: never let one run as a document.
+        response.headers.setdefault("Content-Security-Policy", "default-src 'none'; sandbox")
+    return response
+
+
 if settings.debug:
     app.add_middleware(
         CORSMiddleware,
