@@ -5,22 +5,22 @@ import type { components } from "@/lib/api-types";
 type Project = components["schemas"]["ProjectOut"];
 type Experience = components["schemas"]["ExperienceOut"];
 type Skill = components["schemas"]["SkillOut"];
-type Message = components["schemas"]["ContactMessageOut"];
+type MessageStats = { total: number; unread: number };
 
 async function getCounts() {
-  const [projects, experiences, skills, messages] = await Promise.all([
+  const [projects, experiences, skills, messageStats] = await Promise.all([
     apiAdminGet<Project[]>("/admin/projects"),
     apiAdminGet<Experience[]>("/admin/experiences"),
     apiAdminGet<Skill[]>("/admin/skills"),
-    apiAdminGet<Message[]>("/admin/messages"),
+    apiAdminGet<MessageStats>("/admin/messages/stats"),
   ]);
   return {
     projectsTotal: projects.length,
     projectsDrafts: projects.filter((p) => !p.is_published).length,
     experiencesTotal: experiences.length,
     skillsTotal: skills.length,
-    messagesTotal: messages.length,
-    messagesUnread: messages.filter((m) => !m.is_read).length,
+    messagesTotal: messageStats.total,
+    messagesUnread: messageStats.unread,
   };
 }
 

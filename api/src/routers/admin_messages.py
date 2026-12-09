@@ -1,9 +1,9 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from src.database import get_db
 from src.deps import get_current_admin
-from src.schemas.contact import ContactMessageOut, ContactMessageUpdate
+from src.schemas.contact import ContactMessageOut, ContactMessageStats, ContactMessageUpdate
 from src.services import contact_service
 
 router = APIRouter(
@@ -14,8 +14,17 @@ router = APIRouter(
 
 
 @router.get("", response_model=list[ContactMessageOut])
-def list_all(db: Session = Depends(get_db)) -> list:
-    return contact_service.list_messages(db)
+def list_all(
+    limit: int = Query(default=50, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
+    db: Session = Depends(get_db),
+) -> list:
+    return contact_service.list_messages(db, limit=limit, offset=offset)
+
+
+@router.get("/stats", response_model=ContactMessageStats)
+def stats(db: Session = Depends(get_db)) -> dict[str, int]:
+    return contact_service.message_stats(db)
 
 
 @router.patch("/{msg_id}", response_model=ContactMessageOut)

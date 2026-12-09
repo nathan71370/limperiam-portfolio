@@ -9,7 +9,7 @@ class ContactCreate(BaseModel):
     subject: str | None = Field(default=None, max_length=200)
     message: str = Field(min_length=10, max_length=5000)
     # Anti-bot
-    website: str = ""  # honeypot — must be empty
+    website: str = Field(default="", max_length=500)  # honeypot — must be empty
     elapsed_ms: int = Field(ge=0)  # ms between page load and submit; must be >= 2000
 
 
@@ -27,3 +27,8 @@ class ContactMessageOut(BaseModel):
 
 class ContactMessageUpdate(BaseModel):
     is_read: bool
+
+
+class ContactMessageStats(BaseModel):
+    total: int
+    unread: int

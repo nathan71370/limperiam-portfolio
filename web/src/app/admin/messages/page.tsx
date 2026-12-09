@@ -1,9 +1,13 @@
+import Link from "next/link";
 import { Topbar } from "@/components/admin/topbar";
 import { apiAdminGet } from "@/lib/api-admin";
 import { deleteMessageAction, toggleReadAction } from "@/app/actions/messages";
 import type { components } from "@/lib/api-types";
 
 type Message = components["schemas"]["ContactMessageOut"];
+type MessageStats = { total: number; unread: number };
+
+const PAGE_SIZE = 50;
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleString("fr-FR", {
@@ -12,8 +16,18 @@ function formatDate(iso: string): string {
   });
 }
 
-export default async function MessagesPage() {
-  const messages = await apiAdminGet<Message[]>("/admin/messages");
+type Props = { searchParams: Promise<{ page?: string }> };
+
+export default async function MessagesPage({ searchParams }: Props) {
+  const requested = Number.parseInt((await searchParams).page ?? "1", 10);
+  const page = Number.isFinite(requested) && requested > 0 ? requested : 1;
+  const [messages, stats] = await Promise.all([
+    apiAdminGet<Message[]>(
+      `/admin/messages?limit=${PAGE_SIZE}&offset=${(page - 1) * PAGE_SIZE}`,
+    ),
+    apiAdminGet<MessageStats>("/admin/messages/stats"),
+  ]);
+  const pageCount = Math.max(1, Math.ceil(stats.total / PAGE_SIZE));
 
   return (
     <>
@@ -88,6 +102,29 @@ export default async function MessagesPage() {
               </li>
             ))}
           </ul>
+        )}
+        {pageCount > 1 && (
+          <nav className="mt-6 flex items-center gap-4 max-w-3xl text-[13px] text-ink-soft">
+            {page > 1 && (
+              <Link
+                href={`/admin/messages?page=${page - 1}`}
+                className="hover:text-ink underline-offset-4 hover:underline"
+              >
+                ← Plus récents
+              </Link>
+            )}
+            <span className="text-ink-mute">
+              Page {page} / {pageCount}
+            </span>
+            {page < pageCount && (
+              <Link
+                href={`/admin/messages?page=${page + 1}`}
+                className="hover:text-ink underline-offset-4 hover:underline"
+              >
+                Plus anciens →
+              </Link>
+            )}
+          </nav>
         )}
       </main>
     </>
