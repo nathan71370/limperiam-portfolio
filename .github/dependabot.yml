@@ -12,6 +12,19 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # Held back until the lint stack accepts them (see the peer ranges of
+      # typescript-eslint, eslint-config-next and openapi-typescript):
+      # TypeScript 6+ is refused by openapi-typescript (^5), 7 by typescript-eslint (<6.1).
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+      # ESLint 10 is not accepted yet by eslint-plugin-react, -import and -jsx-a11y,
+      # which eslint-config-next pulls in.
+      - dependency-name: eslint
+        update-types: [version-update:semver-major]
+      # Follows the Node.js major of web/Dockerfile: bump both together.
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
   - package-ecosystem: uv
     directory: /api
     schedule:
