@@ -4,6 +4,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { COOKIE_NAME, extractAccessToken } from "@/lib/auth-cookie";
+import { clientIpHeaders } from "@/lib/client-ip";
 
 /**
  * Decide whether the auth cookie should carry the `Secure` flag.
@@ -57,6 +58,7 @@ export async function loginAction(
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
+        ...clientIpHeaders(await headers()),
       },
       body: JSON.stringify(parsed.data),
       cache: "no-store",

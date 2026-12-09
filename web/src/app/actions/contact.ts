@@ -1,7 +1,9 @@
 "use server";
 
+import { headers } from "next/headers";
 import { z } from "zod";
 import { apiPost, ApiError } from "@/lib/api";
+import { clientIpHeaders } from "@/lib/client-ip";
 
 const ContactSchema = z.object({
   name: z.string().min(2, "Nom requis").max(100),
@@ -11,7 +13,7 @@ const ContactSchema = z.object({
     .string()
     .min(10, "Message trop court")
     .max(5000, "Message trop long"),
-  website: z.string().default(""), // honeypot
+  website: z.string().max(500).default(""), // honeypot
   elapsed_ms: z.coerce.number().int().min(0),
 });
 
@@ -43,7 +45,9 @@ export async function submitContact(
   }
 
   try {
-    await apiPost("/contact", parsed.data);
+    await apiPost("/contact", parsed.data, {
+      headers: clientIpHeaders(await headers()),
+    });
     return { status: "ok" };
   } catch (err) {
     if (err instanceof ApiError && err.status === 429) {

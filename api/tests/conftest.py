@@ -1,14 +1,18 @@
+import os
 from collections.abc import Generator
 
-import pytest
-from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-from sqlalchemy.orm import Session, sessionmaker
-from sqlalchemy.pool import StaticPool
+# Settings refuse a placeholder JWT secret outside debug: set one before the app is imported.
+os.environ.setdefault("JWT_SECRET", "test-only-secret-0123456789abcdefghijklmnop")
 
-from src.database import get_db
-from src.main import app
-from src.models.base import Base
+import pytest  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+from sqlalchemy import create_engine  # noqa: E402
+from sqlalchemy.orm import Session, sessionmaker  # noqa: E402
+from sqlalchemy.pool import StaticPool  # noqa: E402
+
+from src.database import get_db  # noqa: E402
+from src.main import app  # noqa: E402
+from src.models.base import Base  # noqa: E402
 
 TEST_DATABASE_URL = "sqlite:///:memory:"
 
@@ -49,9 +53,10 @@ def client(db_session: Session) -> Generator[TestClient, None, None]:
 @pytest.fixture(autouse=True)
 def reset_rate_limiter():
     """Reset slowapi limiter state before each test."""
-    from src.rate_limit import limiter
+    from src.rate_limit import limiter, reset_login_failures
 
     limiter.reset()
+    reset_login_failures()
     yield
 
 
