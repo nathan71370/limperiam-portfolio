@@ -7,7 +7,8 @@ services:
       - JWT_SECRET=${JWT_SECRET:-dev-secret-change-me-min-32-chars}
       - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@example.com}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD:-changeme}
-      - DEBUG=${DEBUG:-false}
+      # Local use: debug by default (the API refuses placeholder secrets otherwise)
+      - DEBUG=${DEBUG:-true}
       - UPLOAD_DIR=/data/uploads
     volumes:
       - ./data:/data

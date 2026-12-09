@@ -1,7 +1,7 @@
 """Seed initial data. Idempotent — safe to re-run."""
 
 from src.auth import hash_password
-from src.config import get_settings
+from src.config import PLACEHOLDER_PASSWORDS, get_settings
 from src.database import SessionLocal
 from src.models.admin_user import AdminUser
 
@@ -14,6 +14,13 @@ def seed_admin() -> None:
         if existing:
             print(f"Admin {settings.admin_email} already exists, skipping.")
             return
+
+        if not settings.debug and (
+            settings.admin_password in PLACEHOLDER_PASSWORDS or len(settings.admin_password) < 12
+        ):
+            raise SystemExit(
+                "ADMIN_PASSWORD must be set to a real password of at least 12 characters"
+            )
 
         user = AdminUser(
             email=settings.admin_email,
