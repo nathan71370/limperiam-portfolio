@@ -23,7 +23,11 @@ def get_current_admin(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid token",
         )
-    user = db.query(AdminUser).filter(AdminUser.id == int(payload["sub"])).first()
+    try:
+        user_id = int(payload["sub"])
+    except (TypeError, ValueError):
+        user_id = None
+    user = db.query(AdminUser).filter(AdminUser.id == user_id).first() if user_id else None
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
