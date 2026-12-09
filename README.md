@@ -23,10 +23,10 @@ Personal portfolio site by Nathan Mercier — fullstack rebuild.
 docker compose up -d --build
 
 # First-time only: migrate + seed admin + seed real content
-docker compose exec api uv run alembic upgrade head
-docker compose exec api uv run python -m src.seed
-docker compose exec -e ADMIN_EMAIL=admin@example.com -e ADMIN_PASSWORD=changeme \
-  api uv run python scripts/seed_portfolio.py
+docker compose exec -u app api alembic upgrade head
+docker compose exec -u app api python -m src.seed
+docker compose exec -u app -e ADMIN_EMAIL=admin@example.com -e ADMIN_PASSWORD=changeme \
+  api uv run --with httpx python scripts/seed_portfolio.py
 
 # Public site
 open http://localhost:3000
@@ -35,6 +35,8 @@ open http://localhost:3000
 open http://localhost:3000/admin/login
 # default creds: admin@example.com / changeme  (change them via ADMIN_EMAIL / ADMIN_PASSWORD env)
 ```
+
+This local stack runs the API with `DEBUG=true` by default. With `DEBUG=false` (production), the API refuses to start unless `JWT_SECRET` is a real random value of at least 32 characters, and `src.seed` refuses placeholder admin passwords. See [DEPLOY.md](DEPLOY.md).
 
 The API is **not** exposed to the host — it lives on the internal Docker network behind the Next.js BFF. Server Actions in `web/` forward the user's JWT cookie when calling admin endpoints.
 
@@ -53,6 +55,6 @@ See [docs/superpowers/specs/](docs/superpowers/specs/) and [docs/superpowers/pla
 ## Testing
 
 ```bash
-cd api && uv run pytest -v        # backend (59 tests)
-cd web && npm test                # frontend (9+ vitest tests)
+cd api && uv run pytest -v        # backend
+cd web && npm test                # frontend (vitest)
 ```

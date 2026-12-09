@@ -11,12 +11,14 @@ GitHub Actions builds api + web images
   ↓
 Pushes to ghcr.io/nathan71370/limperiam-portfolio-{api,web}:latest
   ↓
-Watchtower on the home server polls every 5 min
+The server redeploys the stack (Watchtower, Komodo, or a manual pull — see below)
   ↓
-Detects new :latest → docker pull + recreate containers
+docker pull :latest + recreate containers
   ↓
 Cloudflared tunnel → 127.0.0.1:3000 → web → api → sqlite.db
 ```
+
+> **Order matters.** The workflow only builds and pushes the images; it does not trigger the deploy. Whatever redeploys the stack must run *after* the build has finished (3-5 min), otherwise it pulls the previous `:latest` image. If your deploy tool reacts to the git push itself, make it watch the image tags instead, or redeploy once more when the workflow is green.
 
 ---
 
@@ -79,8 +81,16 @@ mv .env.production.example .env
 nano .env
 # Set JWT_SECRET (generate with: openssl rand -hex 32)
 # Set ADMIN_EMAIL (your real email — used to log into /admin)
-# Set ADMIN_PASSWORD (a long password)
+# Set ADMIN_PASSWORD (a long password, 12 characters minimum)
 ```
+
+The stack refuses to start without these three values, and the API refuses to start if `JWT_SECRET` is shorter than 32 characters or is one of the placeholder values from this repository.
+
+### 2.2b What the containers are allowed to do
+
+- **api** starts as root only to hand `./data` (SQLite database + uploads) over to its unprivileged user (uid/gid 10001), then drops to that user. On the host, `./data` therefore ends up owned by uid 10001. All capabilities are dropped except the few this hand-over needs.
+- **web** runs as an unprivileged user on a read-only filesystem; its cache lives in memory (`tmpfs`) and is rebuilt after a restart.
+- To roll back to an API image older than this setup (one that runs as root), first give the data back: `sudo chown -R root:root ./data`.
 
 ### 2.3 First boot
 
@@ -92,10 +102,14 @@ docker compose -f docker-compose.prod.yml up -d
 Watchtower, api, and web all start. Now apply migrations + seed the admin user + the 5 portfolio projects:
 
 ```bash
-docker compose -f docker-compose.prod.yml exec api uv run alembic upgrade head
-docker compose -f docker-compose.prod.yml exec api uv run python -m src.seed
-docker compose -f docker-compose.prod.yml exec api uv run python scripts/seed_portfolio.py
+docker compose -f docker-compose.prod.yml exec -u app api alembic upgrade head
+docker compose -f docker-compose.prod.yml exec -u app api python -m src.seed
+# One-off content seed. It needs httpx, which is not part of the production
+# image: uv fetches it for this single run.
+docker compose -f docker-compose.prod.yml exec -u app api uv run --with httpx python scripts/seed_portfolio.py
 ```
+
+Always pass `-u app`: the API server runs as the unprivileged `app` user (uid 10001), and files created by a root `exec` in `./data` would not be writable by it until the next container start.
 
 ### 2.4 Verify
 
@@ -231,7 +245,7 @@ Or wrap it in a one-liner `update-compose.sh` for convenience.
 Migrations are baked into the api image. Each redeploy, run:
 
 ```bash
-docker compose -f docker-compose.prod.yml exec api uv run alembic upgrade head
+docker compose -f docker-compose.prod.yml exec -u app api alembic upgrade head
 ```
 
 You can also wire this into a startup script — for now the manual step is safer (catches breaking migrations).
