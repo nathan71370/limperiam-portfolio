@@ -175,3 +175,27 @@ def test_me_with_token_without_numeric_subject_returns_401(client: TestClient) -
     token = create_access_token({"sub": "not-a-number"})
     response = client.get("/api/v1/auth/me", cookies={COOKIE_NAME: token})
     assert response.status_code == 401
+
+
+def test_login_with_password_over_72_bytes_is_a_clean_401(
+    client: TestClient, db_session: Session
+) -> None:
+    # bcrypt 5 raises on inputs over 72 bytes instead of truncating them
+    _create_admin(db_session)
+    response = client.post(
+        "/api/v1/auth/login",
+        json={"email": "admin@test.com", "password": "é" * 200},
+    )
+    assert response.status_code == 401
+
+
+def test_login_verifies_hash_created_by_bcrypt_4(client: TestClient, db_session: Session) -> None:
+    # Hash in the format stored by earlier versions (bcrypt 4 / passlib)
+    legacy = "$2b$04$cVWp4XaNU8a4v1uMRum2SO026BWLIoQMD/TXg5uZV.0P.uO8m3YEm"
+    db_session.add(AdminUser(email="old@test.com", password_hash=legacy))
+    db_session.commit()
+    response = client.post(
+        "/api/v1/auth/login",
+        json={"email": "old@test.com", "password": "Kk4DQuMMfZL9o"},
+    )
+    assert response.status_code == 200
