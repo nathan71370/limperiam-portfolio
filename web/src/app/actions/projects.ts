@@ -14,6 +14,11 @@ import type { components } from "@/lib/api-types";
 
 type Project = components["schemas"]["ProjectOut"];
 
+const httpUrl = z
+  .string()
+  .url()
+  .regex(/^https?:\/\//i, "Lien http(s) uniquement");
+
 const ProjectInput = z.object({
   slug: z
     .string()
@@ -27,8 +32,8 @@ const ProjectInput = z.object({
   description_en: z.string().optional().or(z.literal("")).nullable(),
   content_en: z.string().optional().or(z.literal("")).nullable(),
   tech_stack: z.array(z.string()),
-  repo_url: z.string().url().optional().or(z.literal("")).nullable(),
-  live_url: z.string().url().optional().or(z.literal("")).nullable(),
+  repo_url: httpUrl.optional().or(z.literal("")).nullable(),
+  live_url: httpUrl.optional().or(z.literal("")).nullable(),
   display_order: z.coerce.number().int(),
   is_published: z.boolean(),
 });

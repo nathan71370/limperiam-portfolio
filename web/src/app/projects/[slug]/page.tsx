@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { marked } from "marked";
 import { fetchProjectBySlug } from "@/lib/server-fetch";
+import { httpUrlOrNull, renderMarkdown } from "@/lib/safe-content";
 import { getLang } from "@/lib/prefs";
 import { getDict } from "@/content/i18n";
 import { TopBar } from "@/components/topbar";
@@ -47,9 +47,10 @@ export default async function ProjectPage({ params }: Params) {
     ? (project.content_en ?? project.content)
     : project.content;
 
-  const html = content
-    ? await marked.parse(content, { breaks: true, gfm: true })
-    : null;
+  // Admin-authored Markdown, sanitised before it is injected below.
+  const html = content ? await renderMarkdown(content) : null;
+  const liveUrl = httpUrlOrNull(project.live_url);
+  const repoUrl = httpUrlOrNull(project.repo_url);
   const tech: string[] = Array.isArray(project.tech_stack)
     ? project.tech_stack
     : [];
@@ -109,23 +110,23 @@ export default async function ProjectPage({ params }: Params) {
           />
         )}
 
-        {(project.live_url || project.repo_url) && (
+        {(liveUrl || repoUrl) && (
           <div className="mt-12 flex gap-4">
-            {project.live_url && (
+            {liveUrl && (
               <a
-                href={project.live_url}
+                href={liveUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-ink text-cream px-6 py-3 text-[14px] font-medium hover:bg-accent-deep"
               >
                 {viewLiveLabel}
               </a>
             )}
-            {project.repo_url && (
+            {repoUrl && (
               <a
-                href={project.repo_url}
+                href={repoUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-6 py-3 text-[14px] text-ink hover:border-ink"
               >
                 {repoLabel}

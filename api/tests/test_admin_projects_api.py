@@ -96,3 +96,86 @@ def test_delete_project(client: TestClient, db_session: Session) -> None:
     response = client.delete(f"/api/v1/admin/projects/{p_id}", cookies={COOKIE_NAME: token})
     assert response.status_code == 204
     assert db_session.query(Project).filter(Project.id == p_id).first() is None
+
+
+def _project_payload(**overrides) -> dict:
+    payload = {"slug": "url-proj", "title": "T", "description": "d"}
+    payload.update(overrides)
+    return payload
+
+
+def test_create_project_rejects_non_http_links(client: TestClient, db_session: Session) -> None:
+    token = _login(client, db_session)
+    for field in ("live_url", "repo_url"):
+        response = client.post(
+            "/api/v1/admin/projects",
+            json=_project_payload(**{field: "javascript:alert(1)"}),
+            cookies={COOKIE_NAME: token},
+        )
+        assert response.status_code == 422
+
+
+def test_create_project_accepts_http_links_and_blank(
+    client: TestClient, db_session: Session
+) -> None:
+    token = _login(client, db_session)
+    response = client.post(
+        "/api/v1/admin/projects",
+        json=_project_payload(live_url="https://example.com/app", repo_url=""),
+        cookies={COOKIE_NAME: token},
+    )
+    assert response.status_code == 201
+    assert response.json()["live_url"] == "https://example.com/app"
+    assert response.json()["repo_url"] is None
+
+
+def test_update_project_rejects_non_http_links(client: TestClient, db_session: Session) -> None:
+    token = _login(client, db_session)
+    project = Project(slug="p", title="P", description="d", tech_stack="[]")
+    db_session.add(project)
+    db_session.commit()
+
+    response = client.put(
+        f"/api/v1/admin/projects/{project.id}",
+        json={"live_url": "data:text/html,<script>alert(1)</script>"},
+        cookies={COOKIE_NAME: token},
+    )
+    assert response.status_code == 422
+
+
+def test_project_image_url_must_be_local_path_or_http(
+    client: TestClient, db_session: Session
+) -> None:
+    token = _login(client, db_session)
+    bad = client.post(
+        "/api/v1/admin/projects",
+        json=_project_payload(image_url="javascript:alert(1)"),
+        cookies={COOKIE_NAME: token},
+    )
+    assert bad.status_code == 422
+    good = client.post(
+        "/api/v1/admin/projects",
+        json=_project_payload(image_url="/uploads/abc.png"),
+        cookies={COOKIE_NAME: token},
+    )
+    assert good.status_code == 201
+
+
+def test_stored_project_with_legacy_link_is_still_returned(
+    client: TestClient, db_session: Session
+) -> None:
+    # Rows written before validation existed must not break the public listing
+    db_session.add(
+        Project(
+            slug="legacy",
+            title="L",
+            description="d",
+            tech_stack="[]",
+            live_url="ftp://example.com",
+            is_published=True,
+        )
+    )
+    db_session.commit()
+    response = client.get("/api/v1/projects")
+    assert response.status_code == 200
+    assert response.json()[0]["live_url"] == "ftp://example.com"
