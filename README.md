@@ -4,7 +4,7 @@ Personal portfolio site by Nathan Mercier — fullstack rebuild.
 
 ## Stack
 - Frontend: Next.js 16 (App Router, TypeScript, Tailwind v4) — ✅ *Plans 2 + 3 + 4 complete*
-- Backend: FastAPI (Python 3.14) — ✅ *Plan 1 complete*
+- Backend: FastAPI (Python 3.15) — ✅ *Plan 1 complete*
 - DB: SQLite (volume-persisted)
 - Containerization: Docker + docker-compose
 - Tunnel: Cloudflared (home server) — *Plan 4*
