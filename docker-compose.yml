@@ -1,6 +1,7 @@
+# Local use: builds the image from this folder. See README.md.
 services:
-  api:
-    build: ./api
+  site:
+    build: .
     restart: unless-stopped
     environment:
       - DATABASE_URL=sqlite:////data/sqlite.db
@@ -10,28 +11,12 @@ services:
       # Local use: debug by default (the API refuses placeholder secrets otherwise)
       - DEBUG=${DEBUG:-true}
       - UPLOAD_DIR=/data/uploads
-    volumes:
-      - ./data:/data
-    networks: [internal]
-    # NOTE: no "ports:" — API is reachable only via the `web` service on the
-    # internal network. To smoke-test the API alone, run:
-    #   docker compose run --rm --service-ports api
-
-  web:
-    build: ./web
-    restart: unless-stopped
-    environment:
-      - API_URL=http://api:8000
-      - NODE_ENV=production
       - NEXT_PUBLIC_CALCOM_LINK=${NEXT_PUBLIC_CALCOM_LINK:-}
       - CONTACT_WEBHOOK_URL=${CONTACT_WEBHOOK_URL:-}
       - CONTACT_WEBHOOK_TOKEN=${CONTACT_WEBHOOK_TOKEN:-}
-    depends_on:
-      - api
+    volumes:
+      - ./data:/data
+    # Only the site is published. The API listens on 127.0.0.1 inside the
+    # container; to reach it from the host while developing, see README.md.
     ports:
       - "127.0.0.1:3000:3000"
-    networks: [internal]
-
-networks:
-  internal:
-    driver: bridge

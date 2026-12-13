@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/uploads/:path*",
-        destination: `${process.env.API_URL || "http://api:8000"}/uploads/:path*`,
+        destination: `${process.env.API_URL || "http://127.0.0.1:8000"}/uploads/:path*`,
       },
     ];
   },

@@ -1,4 +1,4 @@
-name: Build and push Docker images
+name: Build and push Docker image
 on:
   push:
     branches: [main]
@@ -15,9 +15,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-    strategy:
-      matrix:
-        service: [api, web]
     steps:
       - uses: actions/checkout@v7
       - name: Log in to GitHub Container Registry
@@ -30,7 +27,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ${{ env.REGISTRY }}/${{ env.REPO }}-${{ matrix.service }}
+          images: ${{ env.REGISTRY }}/${{ env.REPO }}
           tags: |
             type=ref,event=branch
             type=ref,event=tag
@@ -41,9 +38,9 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
-          context: ./${{ matrix.service }}
+          context: .
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha,scope=${{ matrix.service }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.service }}
+          cache-from: type=gha,scope=site
+          cache-to: type=gha,mode=max,scope=site

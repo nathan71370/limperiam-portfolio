@@ -28,7 +28,7 @@ const LoginSchema = z.object({
   password: z.string().min(1, "Mot de passe requis"),
 });
 
-const API_BASE = process.env.API_URL || "http://api:8000";
+const API_BASE = process.env.API_URL || "http://127.0.0.1:8000";
 
 export type LoginState = {
   status: "idle" | "error";

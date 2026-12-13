@@ -1,0 +1,16 @@
+.git
+.github
+.env*
+data
+docs
+*.md
+**/node_modules
+web/.next
+web/tests
+api/.venv
+api/tests
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+.vscode
+.idea

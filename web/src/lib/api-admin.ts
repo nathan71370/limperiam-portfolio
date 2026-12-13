@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { ApiError } from "@/lib/api";
 import { COOKIE_NAME } from "@/lib/auth-cookie";
 
-const API_BASE = process.env.API_URL || "http://api:8000";
+const API_BASE = process.env.API_URL || "http://127.0.0.1:8000";
 const API_PREFIX = "/api/v1";
 
 function url(path: string): string {

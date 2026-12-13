@@ -8,7 +8,7 @@ from slowapi.util import get_remote_address
 from starlette.requests import Request
 
 # Header set by the web frontend (the only client of this API) with the address
-# of the visitor. The API is not published outside the internal Docker network,
+# of the visitor. The API only listens on 127.0.0.1 inside the container,
 # so the header cannot be forged by an outside client.
 CLIENT_IP_HEADER = "x-client-ip"
 

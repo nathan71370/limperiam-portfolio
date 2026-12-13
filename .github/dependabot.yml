@@ -1,5 +1,5 @@
 # Dependabot opens pull requests; nothing reaches production until one is merged
-# (a push on main builds the images and redeploys). Security fixes come as soon as
+# (a push on main builds the image and redeploys). Security fixes come as soon as
 # they exist, routine updates once a week, grouped to keep the noise down.
 version: 2
 updates:
@@ -24,7 +24,7 @@ updates:
       # which eslint-config-next pulls in.
       - dependency-name: eslint
         update-types: [version-update:semver-major]
-      # Follows the Node.js major of web/Dockerfile: bump both together.
+      # Follows the Node.js major of the Dockerfile: bump both together.
       - dependency-name: "@types/node"
         update-types: [version-update:semver-major]
   - package-ecosystem: uv
@@ -38,7 +38,7 @@ updates:
       minor-and-patch:
         update-types: [minor, patch]
   - package-ecosystem: docker
-    directories: [/web, /api]
+    directory: /
     schedule:
       interval: weekly
       day: monday
