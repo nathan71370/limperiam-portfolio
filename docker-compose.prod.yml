@@ -1,6 +1,6 @@
 services:
-  api:
-    image: ghcr.io/nathan71370/limperiam-portfolio-api:latest
+  site:
+    image: ghcr.io/nathan71370/limperiam-portfolio:latest
     restart: unless-stopped
     environment:
       - DATABASE_URL=sqlite:////data/sqlite.db
@@ -10,43 +10,31 @@ services:
       - ADMIN_PASSWORD=${ADMIN_PASSWORD:?ADMIN_PASSWORD must be set}
       - DEBUG=false
       - UPLOAD_DIR=/data/uploads
-    volumes:
-      - ./data:/data
-    networks: [internal]
-    # The entrypoint starts as root, hands /data to the unprivileged user, then
-    # drops to it. Only root inside the container (that step, or a manual
-    # `docker compose exec`) can use these; the server itself holds none.
-    cap_drop: [ALL]
-    cap_add: [CHOWN, DAC_OVERRIDE, SETUID, SETGID]
-    security_opt:
-      - no-new-privileges:true
-
-  web:
-    image: ghcr.io/nathan71370/limperiam-portfolio-web:latest
-    restart: unless-stopped
-    environment:
-      - API_URL=http://api:8000
-      - NODE_ENV=production
       - NEXT_PUBLIC_CALCOM_LINK=${NEXT_PUBLIC_CALCOM_LINK:-}
       # Optional: called with each new contact message (see README)
       - CONTACT_WEBHOOK_URL=${CONTACT_WEBHOOK_URL:-}
       - CONTACT_WEBHOOK_TOKEN=${CONTACT_WEBHOOK_TOKEN:-}
       # The site is only served over HTTPS: always flag the session cookie Secure
       - COOKIE_SECURE=true
-    depends_on:
-      - api
+    volumes:
+      - ./data:/data
+    # Only the site is published; the API listens on 127.0.0.1 inside the container.
     ports:
       - "127.0.0.1:${WEB_PORT:-3000}:3000"
-    networks: [internal, traefik]
+    networks: [traefik]
     read_only: true
     tmpfs:
       - /tmp
       # Next.js caches (fetched data, optimised images, regenerated routes such
       # as sitemap.xml); uid/gid of the image's user. Kept in memory, rebuilt
       # after a restart.
-      - /app/.next/cache:uid=1001,gid=1001
-      - /app/.next/server/route-cache:uid=1001,gid=1001
+      - /app/web/.next/cache:uid=10001,gid=10001
+      - /app/web/.next/server/route-cache:uid=10001,gid=10001
+    # The entrypoint starts as root, hands /data to the unprivileged user, then
+    # drops to it. Only root inside the container (that step, or a manual
+    # `docker compose exec`) can use these; the servers themselves hold none.
     cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, SETUID, SETGID]
     security_opt:
       - no-new-privileges:true
     labels:
@@ -57,8 +45,6 @@ services:
       - "traefik.http.services.limperiam.loadbalancer.server.port=3000"
 
 networks:
-  internal:
-    driver: bridge
   traefik:
     external: true
     name: traefik
