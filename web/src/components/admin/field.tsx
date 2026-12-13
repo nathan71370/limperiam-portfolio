@@ -1,3 +1,4 @@
+import { DateField } from "@azrodorza/inkrr/react";
 import { cn } from "@/lib/cn";
 
 type BaseProps = {
@@ -32,6 +33,9 @@ export function Field({
         {label}
         {required && <span className="text-danger ml-0.5">*</span>}
       </span>
+      {type === "date" ? (
+        <DateField name={name} required={required} defaultValue={defaultValue == null ? "" : String(defaultValue)} lang="fr" className="mt-2 [&_.field]:py-3 [&_.field]:pl-4 [&_.field]:text-[14px]" />
+      ) : (
       <input
         name={name}
         type={type}
@@ -44,6 +48,7 @@ export function Field({
           error ? "border-danger" : "border-line",
         )}
       />
+      )}
       {hint && !error && (
         <p className="mt-1 text-[11px] text-muted">{hint}</p>
       )}
