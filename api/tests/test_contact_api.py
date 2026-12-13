@@ -20,6 +20,7 @@ def _valid_payload(**overrides) -> dict:
 def test_post_contact_saves_message(client: TestClient, db_session: Session) -> None:
     response = client.post("/api/v1/contact", json=_valid_payload())
     assert response.status_code == 201
+    assert response.json() == {"status": "ok", "stored": True}
 
     msgs = db_session.query(ContactMessage).all()
     assert len(msgs) == 1
@@ -36,6 +37,7 @@ def test_post_contact_honeypot_filled_returns_201_but_does_not_save(
     )
     # We return 201 to not signal bots that they were detected
     assert response.status_code == 201
+    assert response.json() == {"status": "ok", "stored": False}
     msgs = db_session.query(ContactMessage).all()
     assert len(msgs) == 0
 

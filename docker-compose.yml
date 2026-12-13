@@ -24,6 +24,8 @@ services:
       - API_URL=http://api:8000
       - NODE_ENV=production
       - NEXT_PUBLIC_CALCOM_LINK=${NEXT_PUBLIC_CALCOM_LINK:-}
+      - CONTACT_WEBHOOK_URL=${CONTACT_WEBHOOK_URL:-}
+      - CONTACT_WEBHOOK_TOKEN=${CONTACT_WEBHOOK_TOKEN:-}
     depends_on:
       - api
     ports:

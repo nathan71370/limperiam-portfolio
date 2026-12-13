@@ -21,7 +21,7 @@ The site behind [limperiam.com](https://limperiam.com): one page in French and E
 - **One public page**: approach, selected work, stack, contact and legal notice, plus one page per project written in Markdown.
 - **French and English**: the browser's language decides on the first visit, the round button in the header switches, and the choice is kept in a cookie so the server renders the right language straight away.
 - **Light and dark**: follows the device until a choice is made, set before first paint so the page never flashes the wrong colour.
-- **Contact form**: messages are stored by the API and read from the admin. A hidden field, a minimum fill time and a per-address rate limit keep bots out, with no third-party captcha.
+- **Contact form**: messages are stored by the API and read from the admin, and can be announced to a webhook as they arrive. A hidden field, a minimum fill time and a per-address rate limit keep bots out, with no third-party captcha.
 - **Admin**: projects, experiences, skills and messages, with image upload and French and English fields side by side. Sign-in is a single admin account, kept in an `HttpOnly` cookie.
 - **Nothing exposed but the site**: the API lives on an internal Docker network; the Next.js server is the only thing that talks to it.
 - **One look**: the interface is built on [Inkrr](https://github.com/nathan71370/inkrr), a small design system: neutral black and white, two typefaces, and a single coloured element (here, the availability tag).
@@ -66,6 +66,7 @@ Set in `.env` next to the compose file (see `.env.example` and `.env.production.
 | `API_URL` | web | Address of the API on the internal network, `http://api:8000` by default. |
 | `COOKIE_SECURE` | web | `true` to always flag the session cookie `Secure` (set in the production compose file). |
 | `NEXT_PUBLIC_CALCOM_LINK` | web | Optional Cal.com link (for example `your-name/30min`): adds a "Book a slot" button to the contact section. Read at build time. |
+| `CONTACT_WEBHOOK_URL`, `CONTACT_WEBHOOK_TOKEN` | web | Optional. Each new contact message is POSTed to this URL as JSON (`name`, `email`, `subject`, `message`), with `Authorization: Bearer <token>` when the token is set: enough for an n8n webhook that forwards it to Telegram or by e-mail. |
 | `WEB_PORT` | production compose | Port bound on `127.0.0.1`, `3000` by default. |
 
 ## Development

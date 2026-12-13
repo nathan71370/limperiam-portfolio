@@ -15,9 +15,12 @@ def post_contact(
     request: Request,
     payload: ContactCreate,
     db: Session = Depends(get_db),
-) -> dict[str, str]:
+) -> dict[str, str | bool]:
+    # A submission that looks automated gets the same "ok", so a bot learns
+    # nothing; "stored" tells the web server (the only caller) whether a
+    # message was really kept, so it can send a notification.
     if contact_service.is_bot_submission(payload.website, payload.elapsed_ms):
-        return {"status": "ok"}
+        return {"status": "ok", "stored": False}
 
     # Rejected submissions above still count against the sender's rate limit.
     try:
@@ -35,4 +38,4 @@ def post_contact(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Mailbox full, please use email instead",
         )
-    return {"status": "ok"}
+    return {"status": "ok", "stored": True}

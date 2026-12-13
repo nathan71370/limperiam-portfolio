@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { z } from "zod";
 import { apiPost, ApiError } from "@/lib/api";
 import { clientIpHeaders } from "@/lib/client-ip";
+import { notifyNewMessage } from "@/lib/contact-webhook";
 
 const ContactSchema = z.object({
   name: z.string().min(2, "Nom requis").max(100),
@@ -45,9 +46,11 @@ export async function submitContact(
   }
 
   try {
-    await apiPost("/contact", parsed.data, {
+    const result = await apiPost<{ stored?: boolean }>("/contact", parsed.data, {
       headers: clientIpHeaders(await headers()),
     });
+    // Only messages the API kept: submissions it took for a bot are not announced.
+    if (result?.stored) await notifyNewMessage(parsed.data);
     return { status: "ok" };
   } catch (err) {
     if (err instanceof ApiError && err.status === 429) {

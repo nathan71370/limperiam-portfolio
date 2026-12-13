@@ -28,6 +28,9 @@ services:
       - API_URL=http://api:8000
       - NODE_ENV=production
       - NEXT_PUBLIC_CALCOM_LINK=${NEXT_PUBLIC_CALCOM_LINK:-}
+      # Optional: called with each new contact message (see README)
+      - CONTACT_WEBHOOK_URL=${CONTACT_WEBHOOK_URL:-}
+      - CONTACT_WEBHOOK_TOKEN=${CONTACT_WEBHOOK_TOKEN:-}
       # The site is only served over HTTPS: always flag the session cookie Secure
       - COOKIE_SECURE=true
     depends_on:
