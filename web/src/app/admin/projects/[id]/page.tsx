@@ -31,7 +31,7 @@ export default async function EditProjectPage({ params }: Params) {
       <main className="flex-1 px-6 md:px-10 py-10 max-w-3xl space-y-10">
         <section className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 items-start">
           <div>
-            <p className="text-[11px] uppercase tracking-[1.5px] text-ink-mute mb-2">
+            <p className="text-[11px] uppercase tracking-[1.5px] text-muted mb-2">
               Image actuelle
             </p>
             {project.image_url ? (
@@ -42,7 +42,7 @@ export default async function EditProjectPage({ params }: Params) {
                 className="rounded-xl border border-line max-h-72 object-cover"
               />
             ) : (
-              <div className="rounded-xl border border-dashed border-line bg-stage-2 px-6 py-12 text-center text-[13px] text-ink-mute">
+              <div className="rounded-xl border border-dashed border-line bg-sunk px-6 py-12 text-center text-[13px] text-muted">
                 Aucune image
               </div>
             )}

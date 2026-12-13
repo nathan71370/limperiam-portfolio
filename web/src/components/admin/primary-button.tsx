@@ -9,7 +9,7 @@ export function PrimaryButton({ children, className, ...rest }: Props) {
     <button
       {...rest}
       className={cn(
-        "inline-flex items-center justify-center rounded-full bg-ink text-cream px-5 py-2.5 text-[13px] font-medium hover:bg-accent-deep transition-colors disabled:opacity-60",
+        "inline-flex items-center justify-center rounded-[10px] bg-ink text-paper px-5 py-2.5 text-[13px] font-medium hover:opacity-85 transition-opacity disabled:opacity-60",
         className,
       )}
     >

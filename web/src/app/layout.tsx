@@ -1,20 +1,24 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { bootScript } from "@azrodorza/inkrr";
 import "./globals.css";
-import { getLang, getTheme } from "@/lib/prefs";
-import { LangThemeProvider } from "@/components/lang-theme-provider";
-
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-  variable: "--font-inter",
-});
+import { getLang } from "@/lib/prefs";
+import { InlineScript } from "@/components/inline-script";
+import { LangProvider } from "@/components/lang-provider";
 
 export const metadata: Metadata = {
   title: "limperiam — Nathan Mercier · Fullstack Developer",
   description:
-    "Nathan Mercier — freelance fullstack developer (backend-oriented). Java, Spring, Python, SvelteKit, iOS. Lyon.",
+    "Nathan Mercier — freelance fullstack developer (backend-oriented). Java, Spring, Python, SvelteKit, iOS. Anglefort, remote.",
   metadataBase: new URL("https://limperiam.com"),
+};
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 export default async function RootLayout({
@@ -23,13 +27,15 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const lang = await getLang();
-  const theme = await getTheme();
   return (
-    <html lang={lang} data-theme={theme} className={inter.variable}>
+    // suppressHydrationWarning: the inline script below sets data-theme before React loads.
+    <html lang={lang} suppressHydrationWarning>
+      <head>
+        {/* Theme only: the language comes from a cookie, read on the server. */}
+        <InlineScript html={bootScript("limperiam", { lang: false })} />
+      </head>
       <body>
-        <LangThemeProvider initialLang={lang} initialTheme={theme}>
-          {children}
-        </LangThemeProvider>
+        <LangProvider lang={lang}>{children}</LangProvider>
       </body>
     </html>
   );

@@ -35,7 +35,7 @@ export function ImageUpload({ projectId }: { projectId: number }) {
 
   return (
     <div>
-      <p className="text-[11px] uppercase tracking-[1.5px] text-ink-mute mb-2">
+      <p className="text-[11px] uppercase tracking-[1.5px] text-muted mb-2">
         Remplacer l&apos;image
       </p>
       {/*
@@ -57,14 +57,14 @@ export function ImageUpload({ projectId }: { projectId: number }) {
       >
         {pending ? "Upload…" : "Choisir un fichier"}
       </GhostButton>
-      <p className="mt-2 text-[11px] text-ink-mute">
+      <p className="mt-2 text-[11px] text-muted">
         PNG / JPEG / WebP — 2 Mo max
       </p>
       {message && (
         <p
           className={
             "mt-2 text-[12px] " +
-            (message.kind === "ok" ? "text-sage" : "text-accent")
+            (message.kind === "ok" ? "text-ink" : "text-danger")
           }
         >
           {message.text}

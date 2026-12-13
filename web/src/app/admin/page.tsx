@@ -34,14 +34,14 @@ function StatCard({
   hint?: string;
 }) {
   return (
-    <div className="rounded-2xl bg-card border border-line p-6 shadow-card">
-      <p className="text-[11px] uppercase tracking-[1.5px] text-ink-mute">
+    <div className="rounded-2xl bg-surface border border-line p-6">
+      <p className="text-[11px] uppercase tracking-[1.5px] text-muted">
         {label}
       </p>
-      <p className="mt-3 font-serif text-ink text-[40px] leading-none tabular-nums">
+      <p className="mt-3 font-display font-extrabold tracking-[-0.03em] text-ink text-[40px] leading-none tabular-nums">
         {value}
       </p>
-      {hint && <p className="mt-2 text-[12px] text-ink-soft">{hint}</p>}
+      {hint && <p className="mt-2 text-[12px] text-muted">{hint}</p>}
     </div>
   );
 }

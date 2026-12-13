@@ -1,19 +1,20 @@
 "use client";
 
-import { useLangTheme } from "@/components/lang-theme-provider";
+import { useLang } from "@/components/lang-provider";
 import { getDict } from "@/content/i18n";
 
 export function Footer() {
-  const { lang } = useLangTheme();
-  const f = getDict(lang).footer;
+  const f = getDict(useLang()).footer;
 
   return (
     <footer className="foot">
-      <div>
-        <span className="b">{f.brand}</span>
-        <span style={{ marginLeft: 12 }}>— {f.tagline}</span>
+      <div className="wrap foot-in">
+        <div>
+          <span className="wordmark">{f.brand}</span>
+          {f.tagline}
+        </div>
+        <div>{f.colophon}</div>
       </div>
-      <div>{f.colophon}</div>
     </footer>
   );
 }

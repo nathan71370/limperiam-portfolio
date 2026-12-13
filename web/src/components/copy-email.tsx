@@ -25,7 +25,7 @@ export function CopyEmail({
   return (
     <button
       type="button"
-      className={`copy-btn ${copied ? "is-copied" : ""}`}
+      className="btn btn-quiet btn-sm"
       onClick={copy}
     >
       <svg
@@ -34,7 +34,8 @@ export function CopyEmail({
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="2"
+        aria-hidden="true"
         strokeLinecap="round"
         strokeLinejoin="round"
       >

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { fetchProjectBySlug } from "@/lib/server-fetch";
 import { httpUrlOrNull, renderMarkdown } from "@/lib/safe-content";
 import { getLang } from "@/lib/prefs";
-import { getDict } from "@/content/i18n";
 import { TopBar } from "@/components/topbar";
 import { Footer } from "@/components/sections/footer";
 
@@ -36,7 +35,6 @@ export default async function ProjectPage({ params }: Params) {
   if (!project) notFound();
 
   const lang = await getLang();
-  const t = getDict(lang);
   const isEn = lang === "en";
 
   const title = isEn ? (project.title_en ?? project.title) : project.title;
@@ -56,37 +54,24 @@ export default async function ProjectPage({ params }: Params) {
     : [];
 
   const backLabel = isEn ? "← Back to work" : "← Retour aux travaux";
-  const viewLiveLabel = isEn ? "View live →" : "Voir le projet →";
+  const viewLiveLabel = isEn ? "View live" : "Voir le projet";
   const repoLabel = isEn ? "Source code" : "Code source";
 
   return (
     <>
       <TopBar />
-      <main className="mx-auto max-w-[var(--max-w)] px-[var(--page-pad)] py-16 md:py-24">
-        <Link
-          href="/#work"
-          className="text-[13px] text-ink-mute hover:text-ink"
-        >
+      <main className="wrap article">
+        <Link href="/#work" className="back">
           {backLabel}
         </Link>
 
-        <header className="mt-8 border-b border-line pb-8">
-          <h1
-            className="font-serif text-ink leading-[1.05] tracking-[-0.01em]"
-            style={{ fontSize: "clamp(40px, 6vw, 72px)" }}
-          >
-            {title}
-          </h1>
-          <p className="mt-6 text-[17px] text-ink-soft max-w-2xl leading-[1.5]">
-            {description}
-          </p>
+        <header>
+          <h1>{title}</h1>
+          <p className="lede">{description}</p>
           {tech.length > 0 && (
-            <ul className="mt-6 flex flex-wrap gap-2">
+            <ul className="tags">
               {tech.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full bg-cream-deep px-3 py-1 text-[12px] text-ink-soft"
-                >
+                <li key={tag} className="tag">
                   {tag}
                 </li>
               ))}
@@ -96,30 +81,26 @@ export default async function ProjectPage({ params }: Params) {
 
         {project.image_url && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={project.image_url}
-            alt={title}
-            className="mt-12 rounded-xl border border-line w-full max-w-3xl object-cover"
-          />
+          <img src={project.image_url} alt={title} className="article-cover" />
         )}
 
         {html && (
           <article
-            className="max-w-2xl mt-12 text-[16px] leading-[1.7] prose-content"
+            className="prose-content"
             dangerouslySetInnerHTML={{ __html: html }}
           />
         )}
 
         {(liveUrl || repoUrl) && (
-          <div className="mt-12 flex gap-4">
+          <div className="article-actions">
             {liveUrl && (
               <a
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-ink text-cream px-6 py-3 text-[14px] font-medium hover:bg-accent-deep"
+                className="btn"
               >
-                {viewLiveLabel}
+                {viewLiveLabel} <span aria-hidden="true">↗</span>
               </a>
             )}
             {repoUrl && (
@@ -127,7 +108,7 @@ export default async function ProjectPage({ params }: Params) {
                 href={repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-6 py-3 text-[14px] text-ink hover:border-ink"
+                className="btn btn-quiet"
               >
                 {repoLabel}
               </a>
@@ -135,9 +116,8 @@ export default async function ProjectPage({ params }: Params) {
           </div>
         )}
 
-        {/* hint for admin / curious visitors that ContactForm is bilingual */}
         {!html && !project.image_url && (
-          <p className="mt-12 max-w-2xl text-[14px] text-ink-mute italic">
+          <p className="article-empty">
             {isEn
               ? "No long-form content for this project yet."
               : "Pas de contenu détaillé pour ce projet pour l'instant."}

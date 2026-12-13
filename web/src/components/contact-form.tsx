@@ -2,14 +2,13 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { submitContact, type ContactState } from "@/app/actions/contact";
-import { useLangTheme } from "@/components/lang-theme-provider";
+import { useLang } from "@/components/lang-provider";
 import { getDict } from "@/content/i18n";
 
 const INITIAL: ContactState = { status: "idle" };
 
 export function ContactForm() {
-  const { lang } = useLangTheme();
-  const f = getDict(lang).contact.form;
+  const f = getDict(useLang()).contact.form;
   const [state, formAction, pending] = useActionState(submitContact, INITIAL);
   const mountedAt = useRef<number>(0);
   const elapsedInputRef = useRef<HTMLInputElement | null>(null);
@@ -41,66 +40,46 @@ export function ContactForm() {
       ref={formRef}
       action={formAction}
       onSubmit={handleSubmit}
-      className="grid grid-cols-1 md:grid-cols-2 gap-4"
+      className="form"
       noValidate
     >
-      <label className="block">
-        <span className="text-[12px] uppercase tracking-[1.5px] text-ink-mute">
-          {f.name_label}
-        </span>
-        <input
-          name="name"
-          required
-          className="mt-2 w-full rounded-lg border border-line bg-card px-4 py-3 text-[14px] text-ink focus:border-ink outline-none"
-        />
-        {state.fieldErrors?.name && (
-          <p className="mt-1 text-[12px] text-accent">
-            {state.fieldErrors.name[0]}
-          </p>
-        )}
+      <div className="form-row">
+        <label>
+          <span>{f.name_label}</span>
+          <input name="name" required className="field surface-field" />
+          {state.fieldErrors?.name && (
+            <p className="field-error">{state.fieldErrors.name[0]}</p>
+          )}
+        </label>
+        <label>
+          <span>{f.email_label}</span>
+          <input
+            name="email"
+            type="email"
+            required
+            className="field surface-field"
+          />
+          {state.fieldErrors?.email && (
+            <p className="field-error">{state.fieldErrors.email[0]}</p>
+          )}
+        </label>
+      </div>
+
+      <label>
+        <span>{f.subject_label}</span>
+        <input name="subject" className="field surface-field" />
       </label>
 
-      <label className="block">
-        <span className="text-[12px] uppercase tracking-[1.5px] text-ink-mute">
-          {f.email_label}
-        </span>
-        <input
-          name="email"
-          type="email"
-          required
-          className="mt-2 w-full rounded-lg border border-line bg-card px-4 py-3 text-[14px] text-ink focus:border-ink outline-none"
-        />
-        {state.fieldErrors?.email && (
-          <p className="mt-1 text-[12px] text-accent">
-            {state.fieldErrors.email[0]}
-          </p>
-        )}
-      </label>
-
-      <label className="block md:col-span-2">
-        <span className="text-[12px] uppercase tracking-[1.5px] text-ink-mute">
-          {f.subject_label}
-        </span>
-        <input
-          name="subject"
-          className="mt-2 w-full rounded-lg border border-line bg-card px-4 py-3 text-[14px] text-ink focus:border-ink outline-none"
-        />
-      </label>
-
-      <label className="block md:col-span-2">
-        <span className="text-[12px] uppercase tracking-[1.5px] text-ink-mute">
-          {f.message_label}
-        </span>
+      <label>
+        <span>{f.message_label}</span>
         <textarea
           name="message"
           required
           rows={6}
-          className="mt-2 w-full rounded-lg border border-line bg-card px-4 py-3 text-[14px] text-ink focus:border-ink outline-none resize-none"
+          className="textarea surface-field"
         />
         {state.fieldErrors?.message && (
-          <p className="mt-1 text-[12px] text-accent">
-            {state.fieldErrors.message[0]}
-          </p>
+          <p className="field-error">{state.fieldErrors.message[0]}</p>
         )}
       </label>
 
@@ -134,19 +113,19 @@ export function ContactForm() {
         defaultValue={0}
       />
 
-      <div className="md:col-span-2 flex items-center gap-4">
-        <button
-          type="submit"
-          disabled={pending}
-          className="inline-flex items-center gap-2 rounded-full bg-ink text-cream px-6 py-3 text-[14px] font-medium hover:bg-accent-deep transition-colors disabled:opacity-60"
-        >
+      <div className="form-actions">
+        <button type="submit" disabled={pending} className="btn">
           {pending ? f.submitting : f.submit}
         </button>
         {state.status === "ok" && (
-          <span className="text-[13px] text-sage">{f.success}</span>
+          <span className="form-status" role="status">
+            {f.success}
+          </span>
         )}
         {state.status === "error" && state.error && (
-          <span className="text-[13px] text-accent">{state.error}</span>
+          <span className="form-status field-error" role="alert">
+            {state.error}
+          </span>
         )}
       </div>
     </form>

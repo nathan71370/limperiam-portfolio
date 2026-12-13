@@ -31,7 +31,7 @@ export default async function AdminProjectsPage() {
               cell: (p) => (
                 <Link
                   href={`/admin/projects/${p.id}`}
-                  className="text-ink hover:text-accent font-medium"
+                  className="text-ink hover:text-danger font-medium"
                 >
                   {p.title}
                 </Link>
@@ -40,7 +40,7 @@ export default async function AdminProjectsPage() {
             {
               header: "Slug",
               cell: (p) => (
-                <code className="text-[12px] text-ink-mute">{p.slug}</code>
+                <code className="text-[12px] text-muted">{p.slug}</code>
               ),
             },
             {
@@ -49,8 +49,8 @@ export default async function AdminProjectsPage() {
                 <span
                   className={
                     p.is_published
-                      ? "rounded-full bg-sage/15 text-sage px-2.5 py-1 text-[11px] uppercase tracking-[1.5px]"
-                      : "rounded-full bg-cream-deep text-ink-mute px-2.5 py-1 text-[11px] uppercase tracking-[1.5px]"
+                      ? "rounded-full bg-sunk text-ink px-2.5 py-1 text-[11px] uppercase tracking-[1.5px]"
+                      : "rounded-full bg-sunk text-muted px-2.5 py-1 text-[11px] uppercase tracking-[1.5px]"
                   }
                 >
                   {p.is_published ? "Publié" : "Brouillon"}
@@ -61,7 +61,7 @@ export default async function AdminProjectsPage() {
               header: "Ordre",
               align: "right",
               cell: (p) => (
-                <span className="tabular-nums text-ink-soft">
+                <span className="tabular-nums text-muted">
                   {p.display_order}
                 </span>
               ),
@@ -76,7 +76,7 @@ export default async function AdminProjectsPage() {
                   <input type="hidden" name="id" value={p.id} />
                   <button
                     type="submit"
-                    className="text-[12px] text-ink-mute hover:text-accent underline-offset-4 hover:underline"
+                    className="text-[12px] text-muted hover:text-danger underline-offset-4 hover:underline"
                   >
                     Supprimer
                   </button>

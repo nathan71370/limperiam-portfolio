@@ -1,11 +1,30 @@
 export type Lang = "fr" | "en";
 
+/** Cookie that keeps the chosen language, read on the server. */
+export const LANG_COOKIE = "lang";
+
+/** First language of an Accept-Language header that is French or English; English when neither is there. */
+export function pickLang(accepted: string): Lang {
+  for (const part of accepted.split(",")) {
+    const tag = part.trim().toLowerCase();
+    if (tag.startsWith("fr")) return "fr";
+    if (tag.startsWith("en")) return "en";
+  }
+  return "en";
+}
+
 export type I18nDict = {
   locale: Lang;
   brand: string;
-  nav: { about: string; work: string; stack: string; contact: string };
+  nav: {
+    label: string;
+    about: string;
+    work: string;
+    stack: string;
+    contact: string;
+  };
   hero: {
-    kicker: string;
+    available: string;
     headline_pre: string;
     headline_em: string;
     headline_post: string;
@@ -13,9 +32,7 @@ export type I18nDict = {
     sub: string;
     cta_primary: string;
     cta_secondary: string;
-    meta_left: string;
-    meta_right: string;
-    status_label: string;
+    place: string;
   };
   about: {
     kicker: string;
@@ -73,13 +90,14 @@ export const FR: I18nDict = {
   locale: "fr",
   brand: "limperiam",
   nav: {
+    label: "Sections",
     about: "Approche",
     work: "Travaux",
     stack: "Stack",
     contact: "Contact",
   },
   hero: {
-    kicker: "DÉVELOPPEUR FULLSTACK — ANGLEFORT / ANNECY",
+    available: "Disponible",
     headline_pre: "Du code ",
     headline_em: "propre,",
     headline_post: " orienté",
@@ -87,12 +105,10 @@ export const FR: I18nDict = {
     sub: "Nathan Mercier — freelance derrière Limperiam. Java, Spring, Python, SvelteKit, iOS. Banque, conformité, produits grand public.",
     cta_primary: "Voir les travaux",
     cta_secondary: "Écrire un mail",
-    meta_left: "DISPONIBLE — IMMÉDIATEMENT",
-    meta_right: "BASÉ À ANGLEFORT · TÉLÉTRAVAIL",
-    status_label: "Disponible pour de nouvelles missions",
+    place: "pour de nouvelles missions · Anglefort / Annecy, télétravail",
   },
   about: {
-    kicker: "APPROCHE",
+    kicker: "Approche",
     headline_pre: "Backend ",
     headline_em: "d'abord,",
     headline_post: " interface ensuite.",
@@ -119,20 +135,20 @@ export const FR: I18nDict = {
     ],
   },
   work: {
-    kicker: "TRAVAUX SÉLECTIONNÉS",
+    kicker: "Travaux sélectionnés",
     headline_pre: "Cinq ans de ",
     headline_em: "missions",
     headline_post: " en production.",
     sub: "Du Crédit Agricole à un app store grand public — voici les terrains.",
   },
   stack: {
-    kicker: "STACK",
+    kicker: "Stack",
     headline_pre: "Outils ",
     headline_em: "courants.",
     sub: "Sept ans à les utiliser en production, pas seulement à les essayer.",
   },
   contact: {
-    kicker: "CONTACT",
+    kicker: "Contact",
     headline_pre: "Une mission, ",
     headline_em: "une question ?",
     sub: "Je réponds en moins de 24 h les jours ouvrés.",
@@ -158,11 +174,11 @@ export const FR: I18nDict = {
       submit: "Envoyer",
       submitting: "Envoi…",
       success: "Message envoyé. Merci.",
-      cal_cta: "Réserver un créneau →",
+      cal_cta: "Réserver un créneau",
     },
   },
   legal: {
-    kicker: "MENTIONS LÉGALES",
+    kicker: "Mentions légales",
     headline_pre: "L'entreprise, ",
     headline_em: "en clair.",
     sub: "Les informations publiques sont consultables sur l'Annuaire des Entreprises.",
@@ -190,13 +206,14 @@ export const EN: I18nDict = {
   locale: "en",
   brand: "limperiam",
   nav: {
+    label: "Sections",
     about: "Approach",
     work: "Work",
     stack: "Stack",
     contact: "Contact",
   },
   hero: {
-    kicker: "FULLSTACK DEVELOPER — ANGLEFORT / ANNECY AREA",
+    available: "Available",
     headline_pre: "Clean ",
     headline_em: "code,",
     headline_post: " backend",
@@ -204,12 +221,10 @@ export const EN: I18nDict = {
     sub: "Nathan Mercier — freelance under Limperiam. Java, Spring, Python, SvelteKit, iOS. Banking, compliance, consumer apps.",
     cta_primary: "See work",
     cta_secondary: "Write an email",
-    meta_left: "AVAILABLE — IMMEDIATELY",
-    meta_right: "BASED IN ANGLEFORT · REMOTE",
-    status_label: "Available for new engagements",
+    place: "for new engagements · Anglefort / Annecy area, remote",
   },
   about: {
-    kicker: "APPROACH",
+    kicker: "Approach",
     headline_pre: "Backend ",
     headline_em: "first,",
     headline_post: " interface next.",
@@ -236,20 +251,20 @@ export const EN: I18nDict = {
     ],
   },
   work: {
-    kicker: "SELECTED WORK",
+    kicker: "Selected work",
     headline_pre: "Five years of ",
     headline_em: "engagements",
     headline_post: " in production.",
     sub: "From Crédit Agricole to a consumer app store — here's the ground.",
   },
   stack: {
-    kicker: "STACK",
+    kicker: "Stack",
     headline_pre: "Daily ",
     headline_em: "tools.",
     sub: "Seven years using them in production, not just trying them out.",
   },
   contact: {
-    kicker: "CONTACT",
+    kicker: "Contact",
     headline_pre: "A mission, ",
     headline_em: "a question?",
     sub: "I reply within 24 h on business days.",
@@ -275,11 +290,11 @@ export const EN: I18nDict = {
       submit: "Send",
       submitting: "Sending…",
       success: "Message sent. Thanks.",
-      cal_cta: "Book a slot →",
+      cal_cta: "Book a slot",
     },
   },
   legal: {
-    kicker: "LEGAL",
+    kicker: "Legal",
     headline_pre: "The company, ",
     headline_em: "on record.",
     sub: "Public records are available on the French business directory.",

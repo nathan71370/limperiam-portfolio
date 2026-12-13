@@ -18,23 +18,23 @@ export function DataTable<T extends { id: number | string }>({
 }) {
   if (rows.length === 0) {
     return (
-      <div className="rounded-2xl bg-card border border-line p-12 text-center text-[14px] text-ink-mute">
+      <div className="rounded-2xl bg-surface border border-line p-12 text-center text-[14px] text-muted">
         {empty ?? "Aucun élément."}
       </div>
     );
   }
 
   return (
-    <div className="rounded-2xl bg-card border border-line overflow-hidden">
+    <div className="rounded-2xl bg-surface border border-line overflow-hidden">
       <table className="w-full text-[14px]">
-        <thead className="bg-stage-2">
+        <thead className="bg-sunk">
           <tr>
             {columns.map((c, i) => (
               <th
                 key={i}
                 style={c.width ? { width: c.width } : undefined}
                 className={cn(
-                  "text-[11px] uppercase tracking-[1.5px] text-ink-mute px-4 py-3",
+                  "text-[11px] uppercase tracking-[1.5px] text-muted px-4 py-3",
                   c.align === "right"
                     ? "text-right"
                     : c.align === "center"
@@ -51,7 +51,7 @@ export function DataTable<T extends { id: number | string }>({
           {rows.map((row) => (
             <tr
               key={row.id}
-              className="border-t border-line hover:bg-stage-2/50"
+              className="border-t border-line hover:bg-sunk/50"
             >
               {columns.map((c, i) => (
                 <td

@@ -12,6 +12,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@azrodorza/inkrr": "^0.4.3",
     "clsx": "^2.1.1",
     "lucide-react": "^1.90.0",
     "marked": "^18.4.1",

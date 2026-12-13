@@ -69,7 +69,7 @@ export default function NewSkillPage() {
           />
 
           {state.status === "error" && state.error && (
-            <p className="text-[13px] text-accent">{state.error}</p>
+            <p className="text-[13px] text-danger">{state.error}</p>
           )}
 
           <div className="flex items-center gap-3 pt-2">

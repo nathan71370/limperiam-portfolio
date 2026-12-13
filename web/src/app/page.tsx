@@ -1,7 +1,4 @@
 import { TopBar } from "@/components/topbar";
-import { CustomCursor } from "@/components/custom-cursor";
-import { ScrollProgress } from "@/components/scroll-progress";
-import { MagneticHandler } from "@/components/magnetic";
 import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
 import { Work } from "@/components/sections/work";
@@ -15,9 +12,6 @@ export const metadata = { alternates: { canonical: "/" } };
 export default function HomePage() {
   return (
     <>
-      <ScrollProgress />
-      <CustomCursor />
-      <MagneticHandler />
       <TopBar />
       <main>
         <Hero />

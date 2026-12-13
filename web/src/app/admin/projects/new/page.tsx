@@ -30,8 +30,8 @@ export default function NewProjectPage() {
             error={state.fieldErrors?.slug?.[0]}
           />
 
-          <div className="rounded-2xl border border-line bg-stage-2 p-6 space-y-4">
-            <p className="text-[11px] uppercase tracking-[1.5px] text-ink-mute">
+          <div className="rounded-2xl border border-line bg-sunk p-6 space-y-4">
+            <p className="text-[11px] uppercase tracking-[1.5px] text-muted">
               🇫🇷 Français
             </p>
             <Field
@@ -57,8 +57,8 @@ export default function NewProjectPage() {
             />
           </div>
 
-          <div className="rounded-2xl border border-line bg-stage-2 p-6 space-y-4">
-            <p className="text-[11px] uppercase tracking-[1.5px] text-ink-mute">
+          <div className="rounded-2xl border border-line bg-sunk p-6 space-y-4">
+            <p className="text-[11px] uppercase tracking-[1.5px] text-muted">
               🇬🇧 English
             </p>
             <Field
@@ -113,7 +113,7 @@ export default function NewProjectPage() {
           />
 
           {state.status === "error" && state.error && (
-            <p className="text-[13px] text-accent">{state.error}</p>
+            <p className="text-[13px] text-danger">{state.error}</p>
           )}
 
           <div className="flex items-center gap-3 pt-2">

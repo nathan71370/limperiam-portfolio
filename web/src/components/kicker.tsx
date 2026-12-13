@@ -10,7 +10,7 @@ export function Kicker({
   return (
     <span
       className={cn(
-        "text-[10px] uppercase tracking-[2px] text-ink-mute",
+        "text-[10px] uppercase tracking-[2px] text-muted",
         className,
       )}
     >

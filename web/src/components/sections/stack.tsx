@@ -1,8 +1,6 @@
 import { fetchSkills, type Skill } from "@/lib/server-fetch";
 import { getLang } from "@/lib/prefs";
 import { getDict } from "@/content/i18n";
-import { Reveal } from "@/components/reveal";
-import { WordReveal } from "@/components/word-reveal";
 
 const CATEGORY_LABEL_FR: Record<Skill["category"], string> = {
   backend: "Backend",
@@ -52,57 +50,28 @@ export async function Stack() {
   const s = t.stack;
   const labels = lang === "fr" ? CATEGORY_LABEL_FR : CATEGORY_LABEL_EN;
   const groups = groupSkills(skills, labels);
-  const flat = groups.flatMap((g) => g.items.map((it) => it.name));
-
-  const marqueeText = (
-    <>
-      {flat.map((it, i) => (
-        <span key={`m-${i}`} className="marquee-cell">
-          {i % 3 === 1 ? <span className="it">{it}</span> : <span>{it}</span>}
-          <span className="dot">·</span>
-        </span>
-      ))}
-    </>
-  );
-
   return (
-    <section className="section section--alt" id="stack">
-      <div className="shell">
-        <div className="work-head">
-          <div>
-            <Reveal>
-              <span className="kicker">{s.kicker}</span>
-            </Reveal>
-            <h2 className="h2">
-              <WordReveal text={s.headline_pre} />
-              <span className="it">
-                <WordReveal text={s.headline_em} baseDelay={2} />
-              </span>
-            </h2>
-          </div>
-          <Reveal delay={200}>
-            <p className="sub" style={{ margin: 0 }}>
-              {s.sub}
-            </p>
-          </Reveal>
+    <section className="band" id="stack">
+      <div className="wrap">
+        <div className="band-head">
+          <span className="label">{s.kicker}</span>
+          <h2 className="h2">
+            {s.headline_pre}
+            <span className="soft">{s.headline_em}</span>
+          </h2>
+          <p className="sub">{s.sub}</p>
         </div>
         <div className="stack-grid">
-          {groups.map((g, i) => (
-            <Reveal key={g.category} delay={i * 100} className="stack-card">
+          {groups.map((g) => (
+            <div key={g.category} className="surface-block">
               <h3>{g.label}</h3>
               <ul>
                 {g.items.map((it) => (
                   <li key={it.id}>{it.name}</li>
                 ))}
               </ul>
-            </Reveal>
+            </div>
           ))}
-        </div>
-      </div>
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee-track">
-          {marqueeText}
-          {marqueeText}
         </div>
       </div>
     </section>

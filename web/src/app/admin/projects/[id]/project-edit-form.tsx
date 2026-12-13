@@ -32,8 +32,8 @@ export function ProjectEditForm({ project }: { project: Project }) {
         error={state.fieldErrors?.slug?.[0]}
       />
 
-      <div className="rounded-2xl border border-line bg-stage-2 p-6 space-y-4">
-        <p className="text-[11px] uppercase tracking-[1.5px] text-ink-mute">
+      <div className="rounded-2xl border border-line bg-sunk p-6 space-y-4">
+        <p className="text-[11px] uppercase tracking-[1.5px] text-muted">
           🇫🇷 Français
         </p>
         <Field
@@ -60,8 +60,8 @@ export function ProjectEditForm({ project }: { project: Project }) {
         />
       </div>
 
-      <div className="rounded-2xl border border-line bg-stage-2 p-6 space-y-4">
-        <p className="text-[11px] uppercase tracking-[1.5px] text-ink-mute">
+      <div className="rounded-2xl border border-line bg-sunk p-6 space-y-4">
+        <p className="text-[11px] uppercase tracking-[1.5px] text-muted">
           🇬🇧 English
         </p>
         <Field
@@ -122,10 +122,10 @@ export function ProjectEditForm({ project }: { project: Project }) {
       />
 
       {state.status === "error" && state.error && (
-        <p className="text-[13px] text-accent">{state.error}</p>
+        <p className="text-[13px] text-danger">{state.error}</p>
       )}
       {state.status === "ok" && (
-        <p className="text-[13px] text-sage">Modifications enregistrées.</p>
+        <p className="text-[13px] text-ink">Modifications enregistrées.</p>
       )}
 
       <div className="flex items-center gap-3 pt-2">

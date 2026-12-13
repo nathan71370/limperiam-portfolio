@@ -34,7 +34,7 @@ export default async function MessagesPage({ searchParams }: Props) {
       <Topbar title="Messages reçus" />
       <main className="flex-1 px-6 md:px-10 py-10">
         {messages.length === 0 ? (
-          <div className="rounded-2xl bg-card border border-line p-12 text-center text-[14px] text-ink-mute">
+          <div className="rounded-2xl bg-surface border border-line p-12 text-center text-[14px] text-muted">
             Aucun message.
           </div>
         ) : (
@@ -43,8 +43,8 @@ export default async function MessagesPage({ searchParams }: Props) {
               <li
                 key={m.id}
                 className={
-                  "rounded-2xl bg-card border p-6 shadow-card " +
-                  (m.is_read ? "border-line" : "border-accent/30")
+                  "rounded-2xl bg-surface border p-6 " +
+                  (m.is_read ? "border-line" : "border-danger/30")
                 }
               >
                 <header className="flex flex-wrap items-baseline justify-between gap-3">
@@ -52,14 +52,14 @@ export default async function MessagesPage({ searchParams }: Props) {
                     <p className="font-medium text-ink text-[15px]">{m.name}</p>
                     <a
                       href={`mailto:${m.email}`}
-                      className="text-[13px] text-ink-soft hover:text-accent"
+                      className="text-[13px] text-muted hover:text-danger"
                     >
                       {m.email}
                     </a>
                   </div>
-                  <div className="flex items-center gap-3 text-[11px] uppercase tracking-[1.5px] text-ink-mute">
+                  <div className="flex items-center gap-3 text-[11px] uppercase tracking-[1.5px] text-muted">
                     {!m.is_read && (
-                      <span className="rounded-full bg-accent/15 text-accent px-2 py-0.5">
+                      <span className="rounded-full bg-danger/15 text-danger px-2 py-0.5">
                         Non lu
                       </span>
                     )}
@@ -71,7 +71,7 @@ export default async function MessagesPage({ searchParams }: Props) {
                     {m.subject}
                   </p>
                 )}
-                <p className="mt-2 text-[14px] text-ink-soft whitespace-pre-wrap leading-[1.6]">
+                <p className="mt-2 text-[14px] text-muted whitespace-pre-wrap leading-[1.6]">
                   {m.message}
                 </p>
                 <footer className="mt-4 flex items-center gap-4">
@@ -84,7 +84,7 @@ export default async function MessagesPage({ searchParams }: Props) {
                     />
                     <button
                       type="submit"
-                      className="text-[12px] text-ink-soft hover:text-ink underline-offset-4 hover:underline"
+                      className="text-[12px] text-muted hover:text-ink underline-offset-4 hover:underline"
                     >
                       {m.is_read ? "Marquer non lu" : "Marquer lu"}
                     </button>
@@ -93,7 +93,7 @@ export default async function MessagesPage({ searchParams }: Props) {
                     <input type="hidden" name="id" value={m.id} />
                     <button
                       type="submit"
-                      className="text-[12px] text-ink-mute hover:text-accent underline-offset-4 hover:underline"
+                      className="text-[12px] text-muted hover:text-danger underline-offset-4 hover:underline"
                     >
                       Supprimer
                     </button>
@@ -104,7 +104,7 @@ export default async function MessagesPage({ searchParams }: Props) {
           </ul>
         )}
         {pageCount > 1 && (
-          <nav className="mt-6 flex items-center gap-4 max-w-3xl text-[13px] text-ink-soft">
+          <nav className="mt-6 flex items-center gap-4 max-w-3xl text-[13px] text-muted">
             {page > 1 && (
               <Link
                 href={`/admin/messages?page=${page - 1}`}
@@ -113,7 +113,7 @@ export default async function MessagesPage({ searchParams }: Props) {
                 ← Plus récents
               </Link>
             )}
-            <span className="text-ink-mute">
+            <span className="text-muted">
               Page {page} / {pageCount}
             </span>
             {page < pageCount && (

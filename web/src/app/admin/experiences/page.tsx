@@ -44,7 +44,7 @@ export default async function AdminExperiencesPage() {
               cell: (e) => (
                 <Link
                   href={`/admin/experiences/${e.id}`}
-                  className="text-ink hover:text-accent font-medium"
+                  className="text-ink hover:text-danger font-medium"
                 >
                   {e.company}
                 </Link>
@@ -52,12 +52,12 @@ export default async function AdminExperiencesPage() {
             },
             {
               header: "Rôle",
-              cell: (e) => <span className="text-ink-soft">{e.role}</span>,
+              cell: (e) => <span className="text-muted">{e.role}</span>,
             },
             {
               header: "Période",
               cell: (e) => (
-                <span className="text-[12px] text-ink-mute">
+                <span className="text-[12px] text-muted">
                   {formatRange(e.start_date, e.end_date)}
                 </span>
               ),
@@ -71,7 +71,7 @@ export default async function AdminExperiencesPage() {
                   <input type="hidden" name="id" value={e.id} />
                   <button
                     type="submit"
-                    className="text-[12px] text-ink-mute hover:text-accent underline-offset-4 hover:underline"
+                    className="text-[12px] text-muted hover:text-danger underline-offset-4 hover:underline"
                   >
                     Supprimer
                   </button>

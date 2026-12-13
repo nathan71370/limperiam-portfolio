@@ -74,10 +74,10 @@ export function SkillEditForm({ skill }: { skill: Skill }) {
       />
 
       {state.status === "error" && state.error && (
-        <p className="text-[13px] text-accent">{state.error}</p>
+        <p className="text-[13px] text-danger">{state.error}</p>
       )}
       {state.status === "ok" && (
-        <p className="text-[13px] text-sage">Modifications enregistrées.</p>
+        <p className="text-[13px] text-ink">Modifications enregistrées.</p>
       )}
 
       <div className="flex items-center gap-3 pt-2">

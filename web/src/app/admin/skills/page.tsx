@@ -39,7 +39,7 @@ export default async function AdminSkillsPage() {
               cell: (s) => (
                 <Link
                   href={`/admin/skills/${s.id}`}
-                  className="text-ink hover:text-accent font-medium"
+                  className="text-ink hover:text-danger font-medium"
                 >
                   {s.name}
                 </Link>
@@ -48,7 +48,7 @@ export default async function AdminSkillsPage() {
             {
               header: "Catégorie",
               cell: (s) => (
-                <span className="text-ink-soft text-[12px]">
+                <span className="text-muted text-[12px]">
                   {CATEGORY_LABEL[s.category]}
                 </span>
               ),
@@ -58,9 +58,9 @@ export default async function AdminSkillsPage() {
               align: "center",
               cell: (s) =>
                 s.is_featured ? (
-                  <span className="text-sage text-[12px]">✓</span>
+                  <span className="text-ink text-[12px]">✓</span>
                 ) : (
-                  <span className="text-ink-mute text-[12px]">—</span>
+                  <span className="text-muted text-[12px]">—</span>
                 ),
               width: "100px",
             },
@@ -68,7 +68,7 @@ export default async function AdminSkillsPage() {
               header: "Ordre",
               align: "right",
               cell: (s) => (
-                <span className="tabular-nums text-ink-soft">
+                <span className="tabular-nums text-muted">
                   {s.display_order}
                 </span>
               ),
@@ -83,7 +83,7 @@ export default async function AdminSkillsPage() {
                   <input type="hidden" name="id" value={s.id} />
                   <button
                     type="submit"
-                    className="text-[12px] text-ink-mute hover:text-accent underline-offset-4 hover:underline"
+                    className="text-[12px] text-muted hover:text-danger underline-offset-4 hover:underline"
                   >
                     Supprimer
                   </button>

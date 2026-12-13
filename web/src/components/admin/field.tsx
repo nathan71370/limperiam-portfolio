@@ -28,9 +28,9 @@ export function Field({
 }: InputProps) {
   return (
     <label className="block">
-      <span className="text-[12px] uppercase tracking-[1.5px] text-ink-mute">
+      <span className="text-[12px] uppercase tracking-[1.5px] text-muted">
         {label}
-        {required && <span className="text-accent ml-0.5">*</span>}
+        {required && <span className="text-danger ml-0.5">*</span>}
       </span>
       <input
         name={name}
@@ -40,14 +40,14 @@ export function Field({
         inputMode={inputMode}
         defaultValue={defaultValue ?? undefined}
         className={cn(
-          "mt-2 w-full rounded-lg border bg-card px-4 py-3 text-[14px] text-ink focus:border-ink outline-none",
-          error ? "border-accent" : "border-line",
+          "mt-2 w-full rounded-[10px] border bg-surface px-4 py-3 text-[14px] text-ink focus:border-ink outline-none",
+          error ? "border-danger" : "border-line",
         )}
       />
       {hint && !error && (
-        <p className="mt-1 text-[11px] text-ink-mute">{hint}</p>
+        <p className="mt-1 text-[11px] text-muted">{hint}</p>
       )}
-      {error && <p className="mt-1 text-[12px] text-accent">{error}</p>}
+      {error && <p className="mt-1 text-[12px] text-danger">{error}</p>}
     </label>
   );
 }
@@ -68,9 +68,9 @@ export function FieldTextarea({
 }: TextareaProps) {
   return (
     <label className="block">
-      <span className="text-[12px] uppercase tracking-[1.5px] text-ink-mute">
+      <span className="text-[12px] uppercase tracking-[1.5px] text-muted">
         {label}
-        {required && <span className="text-accent ml-0.5">*</span>}
+        {required && <span className="text-danger ml-0.5">*</span>}
       </span>
       <textarea
         name={name}
@@ -78,14 +78,14 @@ export function FieldTextarea({
         rows={rows}
         defaultValue={defaultValue ?? undefined}
         className={cn(
-          "mt-2 w-full rounded-lg border bg-card px-4 py-3 text-[14px] text-ink focus:border-ink outline-none resize-y",
-          error ? "border-accent" : "border-line",
+          "mt-2 w-full rounded-[10px] border bg-surface px-4 py-3 text-[14px] text-ink focus:border-ink outline-none resize-y",
+          error ? "border-danger" : "border-line",
         )}
       />
       {hint && !error && (
-        <p className="mt-1 text-[11px] text-ink-mute">{hint}</p>
+        <p className="mt-1 text-[11px] text-muted">{hint}</p>
       )}
-      {error && <p className="mt-1 text-[12px] text-accent">{error}</p>}
+      {error && <p className="mt-1 text-[12px] text-danger">{error}</p>}
     </label>
   );
 }
@@ -109,12 +109,12 @@ export function FieldCheckbox({
         name={name}
         type="checkbox"
         defaultChecked={defaultChecked}
-        className="mt-1 h-4 w-4 rounded border-line accent-accent"
+        className="mt-1 h-4 w-4 rounded border-line accent-ink"
       />
       <span>
         <span className="block text-[14px] text-ink">{label}</span>
         {hint && (
-          <span className="block text-[12px] text-ink-mute mt-0.5">{hint}</span>
+          <span className="block text-[12px] text-muted mt-0.5">{hint}</span>
         )}
       </span>
     </label>
@@ -137,17 +137,17 @@ export function FieldSelect({
 }: SelectProps) {
   return (
     <label className="block">
-      <span className="text-[12px] uppercase tracking-[1.5px] text-ink-mute">
+      <span className="text-[12px] uppercase tracking-[1.5px] text-muted">
         {label}
-        {required && <span className="text-accent ml-0.5">*</span>}
+        {required && <span className="text-danger ml-0.5">*</span>}
       </span>
       <select
         name={name}
         required={required}
         defaultValue={defaultValue ?? undefined}
         className={cn(
-          "mt-2 w-full rounded-lg border bg-card px-4 py-3 text-[14px] text-ink focus:border-ink outline-none",
-          error ? "border-accent" : "border-line",
+          "mt-2 w-full rounded-[10px] border bg-surface px-4 py-3 text-[14px] text-ink focus:border-ink outline-none",
+          error ? "border-danger" : "border-line",
         )}
       >
         {options.map((o) => (
@@ -157,9 +157,9 @@ export function FieldSelect({
         ))}
       </select>
       {hint && !error && (
-        <p className="mt-1 text-[11px] text-ink-mute">{hint}</p>
+        <p className="mt-1 text-[11px] text-muted">{hint}</p>
       )}
-      {error && <p className="mt-1 text-[12px] text-accent">{error}</p>}
+      {error && <p className="mt-1 text-[12px] text-danger">{error}</p>}
     </label>
   );
 }
