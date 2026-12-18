@@ -1,4 +1,4 @@
-import { DateField } from "@azrodorza/inkrr/react";
+import { DateField, Select } from "@azrodorza/inkrr/react";
 import { cn } from "@/lib/cn";
 
 type BaseProps = {
@@ -146,21 +146,16 @@ export function FieldSelect({
         {label}
         {required && <span className="text-danger ml-0.5">*</span>}
       </span>
-      <select
+      {/* The list posts its value under `name` (a hidden input); it always holds one of the options, as the native field did. */}
+      <Select
         name={name}
-        required={required}
-        defaultValue={defaultValue ?? undefined}
+        options={options}
+        defaultValue={defaultValue ?? options[0]?.value}
         className={cn(
-          "mt-2 w-full rounded-[10px] border bg-surface px-4 py-3 text-[14px] text-ink focus:border-ink outline-none",
-          error ? "border-danger" : "border-line",
+          "mt-2 [&_.select-open]:py-3 [&_.select-open]:pl-4 [&_.select-open]:text-[14px]",
+          error && "[&_.select-open]:border-danger",
         )}
-      >
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
+      />
       {hint && !error && (
         <p className="mt-1 text-[11px] text-muted">{hint}</p>
       )}
