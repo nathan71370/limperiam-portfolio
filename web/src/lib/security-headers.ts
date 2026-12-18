@@ -3,7 +3,7 @@ type Header = { key: string; value: string };
 /**
  * Content Security Policy for the whole site.
  * - Everything is served from this origin (fonts are bundled at build time,
- *   uploads are proxied under /uploads, Cal.com is a plain link).
+ *   uploads are proxied under /uploads).
  * - Next.js injects inline bootstrap scripts and the UI uses inline styles,
  *   hence 'unsafe-inline'. The dev server also needs eval for hot reload.
  * - Project images may point to an external https URL.

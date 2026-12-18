@@ -10,7 +10,6 @@ services:
       - ADMIN_PASSWORD=${ADMIN_PASSWORD:?ADMIN_PASSWORD must be set}
       - DEBUG=false
       - UPLOAD_DIR=/data/uploads
-      - NEXT_PUBLIC_CALCOM_LINK=${NEXT_PUBLIC_CALCOM_LINK:-}
       # Optional: called with each new contact message (see README)
       - CONTACT_WEBHOOK_URL=${CONTACT_WEBHOOK_URL:-}
       - CONTACT_WEBHOOK_TOKEN=${CONTACT_WEBHOOK_TOKEN:-}

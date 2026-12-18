@@ -11,7 +11,6 @@ services:
       # Local use: debug by default (the API refuses placeholder secrets otherwise)
       - DEBUG=${DEBUG:-true}
       - UPLOAD_DIR=/data/uploads
-      - NEXT_PUBLIC_CALCOM_LINK=${NEXT_PUBLIC_CALCOM_LINK:-}
       - CONTACT_WEBHOOK_URL=${CONTACT_WEBHOOK_URL:-}
       - CONTACT_WEBHOOK_TOKEN=${CONTACT_WEBHOOK_TOKEN:-}
     volumes:

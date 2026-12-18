@@ -64,7 +64,6 @@ Set in `.env` next to the compose file (see `.env.example` and `.env.production.
 | `DATABASE_URL` | API | SQLite file, `sqlite:////data/sqlite.db` by default (the `./data` volume). |
 | `UPLOAD_DIR` | API | Where project images are stored, `/data/uploads` by default. |
 | `COOKIE_SECURE` | site | `true` to always flag the session cookie `Secure` (set in the production compose file). |
-| `NEXT_PUBLIC_CALCOM_LINK` | site | Optional Cal.com link (for example `your-name/30min`): adds a "Book a slot" button to the contact section. Read at build time. |
 | `CONTACT_WEBHOOK_URL`, `CONTACT_WEBHOOK_TOKEN` | site | Optional. Each new contact message is POSTed to this URL as JSON (`name`, `email`, `subject`, `message`), with `Authorization: Bearer <token>` when the token is set: enough for an n8n webhook that forwards it to Telegram or by e-mail. |
 | `WEB_PORT` | production compose | Port bound on `127.0.0.1`, `3000` by default. |
 

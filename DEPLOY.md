@@ -49,10 +49,6 @@ gh api -X PATCH /user/packages/container/limperiam-portfolio/visibility -f visib
 
 (Or via the GitHub UI: Profile → Packages → click the package → Package settings → Change visibility → Public.)
 
-### 1.3 (Optional) Add NEXT_PUBLIC_CALCOM_LINK as a repo secret
-
-`NEXT_PUBLIC_*` vars are embedded at Next.js BUILD time, not runtime. If you want the Cal.com button to show up in the production image, add it as a GitHub Actions secret AND update `.github/workflows/build-and-push.yml` to pass it as a build arg. For now, the easier path is to leave it empty — you can add it later.
-
 ---
 
 ## Part 2 — One-time home server setup

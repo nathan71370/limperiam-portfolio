@@ -72,7 +72,6 @@ export type I18nDict = {
       submit: string;
       submitting: string;
       success: string;
-      cal_cta: string;
     };
   };
   legal: {
@@ -174,7 +173,6 @@ export const FR: I18nDict = {
       submit: "Envoyer",
       submitting: "Envoi…",
       success: "Message envoyé. Merci.",
-      cal_cta: "Réserver un créneau",
     },
   },
   legal: {
@@ -290,7 +288,6 @@ export const EN: I18nDict = {
       submit: "Send",
       submitting: "Sending…",
       success: "Message sent. Thanks.",
-      cal_cta: "Book a slot",
     },
   },
   legal: {

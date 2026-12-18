@@ -51,9 +51,6 @@ class Settings(BaseSettings):
     # CORS (dev only)
     cors_origins: list[str] = ["http://localhost:3000"]
 
-    # Cal.com
-    calcom_webhook_secret: str = ""
-
     # SMTP
     smtp_host: str = ""
     smtp_port: int = 587

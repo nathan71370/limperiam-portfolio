@@ -5,7 +5,6 @@ import { getDict } from "@/content/i18n";
 import { CopyEmail } from "@/components/copy-email";
 import { ContactForm } from "@/components/contact-form";
 
-const CALCOM_LINK = process.env.NEXT_PUBLIC_CALCOM_LINK;
 
 export function Contact() {
   const c = getDict(useLang()).contact;
@@ -44,17 +43,6 @@ export function Contact() {
                 </li>
               ))}
             </ul>
-            {CALCOM_LINK && (
-              <a
-                href={`https://cal.com/${CALCOM_LINK}`}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-quiet contact-cal"
-              >
-                {c.form.cal_cta}
-                <span aria-hidden="true">↗</span>
-              </a>
-            )}
           </div>
           <div className="surface-block">
             <ContactForm />
